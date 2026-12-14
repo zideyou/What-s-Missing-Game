@@ -354,7 +354,7 @@ function render(){
   const ph=G.phase,team=S.team?(['Team A','Team B'][G.turn]+': '):'';
   const g=$('grid'),m=$('msg'),a=$('act'),sp=$('spot'),rd=$('ready');
   rd.classList.toggle('down',ph==='ready');
-  if(ph==='ready')rd.innerHTML='<div><b>Ready?</b><small>Round '+(G.rounds+1)++'</small><em>Tap to start</em></div>';
+  if(ph==='ready')rd.innerHTML='<div><b>Ready?</b><small>Round '+(G.rounds+1)+'</small><em>Tap to start</em></div>';
   if(ph==='reveal'&&!G.spotOff){
     const ok=G.pick===G.miss;
     sp.innerHTML='<div class="cap '+(G.shown?'':ok?'ok':'bad')+'">'+(G.shown?'The answer is…':ok?'Yes! 🎉':'Oops! The answer is…')+'</div>'+card(G.miss,1,'found'+(ok||G.shown?'':' bad'))+'<small>Tap to see the board</small>';
