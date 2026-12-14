@@ -78,6 +78,7 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 28px}
   <section class="board" id="board">
     <div class="msg"><h2 id="msg"></h2><div class="timer" id="timer"><i id="bar"></i></div></div>
     <div class="grid" id="grid"></div>
+    <div class="pt" id="pt" aria-live="polite"></div>
     <div class="curtain" id="curtain"><div><span class="emo">🙈</span> Close your eyes!<small>No peeking!</small></div></div>
   </section>
 
@@ -149,6 +150,14 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 28px}
   </div>
 </div>
 
+<style>
+.pt{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:6}
+.pt span{opacity:0;font-size:clamp(48px,10vw,120px);font-weight:700;color:#fff;background:var(--coral);border:5px solid var(--line);border-radius:28px;padding:6px 34px;box-shadow:0 8px 0 var(--line);white-space:nowrap}
+.pt span.off{background:var(--soft)}
+.pt.go2 span{animation:ptpop 1.5s ease-out both}
+@keyframes ptpop{0%{opacity:0;transform:scale(.3)}18%{opacity:1;transform:scale(1.12)}30%{transform:scale(1)}75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-30px)}}
+@media (orientation:landscape) and (max-height:520px){.pt span{font-size:clamp(32px,14vh,64px);padding:4px 22px;border-width:3px}}
+</style>
 <div class="veil" id="endV" role="dialog" aria-modal="true" aria-labelledby="endH"><div class="panel endp" id="endBody"></div></div>
 <style>
 .nx{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}.nx .go{margin:0}
@@ -568,6 +577,10 @@ function tone(f,d,t){if(!S.snd)return;try{ac=ac||new (window.AudioContext||windo
 const yay=()=>{tone(523,.15);tone(659,.15,.12);tone(784,.3,.24)};
 const nope=()=>{tone(220,.25);tone(175,.35,.2)};
 const whoosh=()=>{tone(392,.12);tone(294,.18,.1)};
+const tap=()=>tone(700,.07);
+const ding=()=>{tone(880,.12);tone(1320,.35,.1)};
+const fanfare=()=>{[[523,0],[659,.14],[784,.28],[1047,.42]].forEach(([f,t])=>tone(f,.16,t));[1047,1319,1568].forEach(f=>tone(f,.9,.62));[784,1047].forEach(f=>tone(f,.5,.62))};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,[role=button],label.mini');if(!b||b.matches('.opt,[data-give],#endBtn')||b.disabled)return;tap()},true);
 
 const mats=()=>{const r=x=>{const i=ORDER.indexOf(x);return i<0?99:i};return [...new Set(ALL.map(x=>x.mat))].sort((a,b)=>r(a)-r(b)||nat(a,b))};
 const lessOf=m=>[...new Set(ALL.filter(x=>x.mat===m).map(x=>x.les))].sort(nat);
@@ -622,11 +635,13 @@ function showAns(){
   if(G.phase!=='guess')return;
   G.pick=null;G.shown=1;G.rounds++;G.phase='reveal';render();
 }
+function showPt(t,off){const el=$('pt');el.innerHTML='<span class="'+(off?'off':'')+'">'+esc(t)+'</span>';el.classList.remove('go2');void el.offsetWidth;el.classList.add('go2')}
 function give(t){
   if(G.phase!=='reveal'||!S.team)return;
   if(G.award===0||G.award===1)G.score[G.award]--;
   G.award=(G.award===t)?null:t;
   if(G.award===0||G.award===1)G.score[G.award]++;
+  if(G.award===0||G.award===1){showPt('+1 '+['Team A','Team B'][G.award],0);ding()}else if(G.award===-1){showPt('No point',1);tap()}
   if(t===0||t===1)G.turn=t;
   render();
 }
@@ -688,7 +703,7 @@ function endGame(){
   }
   h+='<p class="note" style="text-align:center;margin:12px 0">'+r+' round'+(r===1?'':'s')+' played · '+esc(S.mat)+' · '+esc(lesLabel(S.les))+'</p>'+
     '<div class="endb"><button class="go" id="againBtn">Play again</button><button class="mini" id="pickBtn" style="width:100%;justify-content:center;margin-top:10px;min-height:46px">Choose another book</button></div>';
-  $('endBody').innerHTML=h;$('endV').classList.add('open');$('againBtn').focus();
+  $('endBody').innerHTML=h;if(r)fanfare();$('endV').classList.add('open');$('againBtn').focus();
 }
 const resetGame=()=>{G.queue=[];G.score=[0,0];G.rounds=0;G.turn=0};
 $('endV').addEventListener('click',e=>{
