@@ -121,12 +121,19 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 28px}
 .rng select{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:14px;min-height:46px;padding:0 12px;min-width:150px;cursor:pointer}
 .note{font-size:14px;color:var(--soft);margin:-6px 0 14px}
 .panel .go{min-width:100%;margin-top:6px}
+.panel .intro,.panel .more{display:none}
+.panel.start .intro{display:block;margin:-6px 0 16px;font-size:17px}
+.panel.start .more{display:inline-flex;margin:0 0 14px}
+.panel.start:not(.all) #moreSet{display:none}
 </style>
 <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="setTitle">
   <div class="panel">
     <h3 id="setTitle">Game settings</h3>
+    <p class="note intro">Choose a book and the lessons to play.</p>
     <div class="row"><span>Material</span><div class="seg" id="sMat"></div></div>
     <div class="row"><span>Lessons</span><div class="rng"><label>From <select id="sFrom" aria-label="From lesson"></select></label><label>to <select id="sTo" aria-label="To lesson"></select></label></div></div>
+    <button class="mini more" id="moreBtn" aria-expanded="false">More settings</button>
+    <div id="moreSet">
     <p class="note">Words without a picture (like which, because, perhaps) show as word cards. They are skipped when words are hidden.</p>
     <div class="row"><span>Cards on the board</span><div class="seg" id="sN"></div></div>
     <div class="row"><span>Look time</span><div class="seg" id="sT"></div></div>
@@ -137,6 +144,7 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 28px}
     <div class="row"><span>Teams</span><div class="seg" id="sG"></div></div>
     <p class="note">With teams, you choose who gets the point after the answer is shown.</p>
     <div class="row"><span>Sound</span><div class="seg" id="sS"></div></div>
+    </div>
     <button class="go" id="startBtn">Start new game</button>
   </div>
 </div>
@@ -213,6 +221,7 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 28px}
   .sub2{margin-top:6px}.sub2 button{min-height:36px;width:100%;font-size:15px}
   .curtain div{font-size:28px}.curtain small{font-size:16px}
   .panel{padding:14px 16px;max-height:94vh}.panel h3{font-size:22px;margin-bottom:8px}
+  .seg{gap:6px}.seg button{min-height:38px;font-size:15px;padding:0 12px;border-width:2px}.row{margin-bottom:10px}.row > span{margin-bottom:4px}.rng select{min-height:38px}.panel.start .intro{display:none}.panel.start:not(.all) .row > span{display:none}.panel.start h3{margin-bottom:10px}.panel.start .more{margin-bottom:0;min-height:36px}.panel.start .go{margin-top:8px!important}.seg button{min-height:34px}
 }
 </style>
 <script>
@@ -683,9 +692,11 @@ function drawSet(){
   $('sFrom').innerHTML=o(ls[fi]);$('sTo').innerHTML=o(ls[ti]);
   for(const [id,opts,key] of FIX)$(id).innerHTML=opts.map(([lab,v])=>segBtn(key,v,lab,D[key]===v)).join('');
 }
-function openSet(){D=JSON.parse(JSON.stringify(S));drawSet();$('veil').classList.add('open');$('startBtn').focus()}
+function openSet(st){D=JSON.parse(JSON.stringify(S));drawSet();const pn=$('veil').firstElementChild;pn.classList.toggle('start',!!st);pn.classList.remove('all');$('moreBtn').setAttribute('aria-expanded','false');
+  $('setTitle').textContent=st?"Let's play What's missing?":'Game settings';$('startBtn').textContent=st?"Let's play!":'Start new game';$('veil').classList.add('open');$('startBtn').focus({preventScroll:true});$('veil').firstElementChild.scrollTop=0}
+$('moreBtn').addEventListener('click',()=>{const pn=$('veil').firstElementChild;pn.classList.add('all');$('moreBtn').setAttribute('aria-expanded','true')});
 $('veil').addEventListener('click',e=>{
-  if(e.target.id==='veil')return $('veil').classList.remove('open');
+  if(e.target.id==='veil'){if(!$('veil').firstElementChild.classList.contains('start'))$('veil').classList.remove('open');return}
   const b=e.target.closest('button[data-k]');if(!b)return;
   const k=b.dataset.k,v=b.dataset.v;
   if(k==='mat'){D.mat=v;D.les=lessOf(v)}
@@ -699,7 +710,7 @@ $('veil').addEventListener('change',e=>{
   D.les=ls.slice(a,b+1);drawSet();
 });
 $('startBtn').addEventListener('click',()=>{S=D;save();G.queue=[];G.score=[0,0];G.rounds=0;G.turn=0;$('veil').classList.remove('open');newRound()});
-$('setBtn').addEventListener('click',openSet);
+$('setBtn').addEventListener('click',()=>openSet());
 $('score').addEventListener('click',e=>{const b=e.target.closest('[data-team]');if(!b)return;if(G.phase==='reveal')return give(+b.dataset.team);G.turn=+b.dataset.team;render()});
 $('fsBtn').addEventListener('click',()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
 
@@ -800,7 +811,7 @@ $('bAdd').addEventListener('click',async()=>{
 
 /* storage */
 function useLocal(){mode='local';try{CUST=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){CUST=[]}$('bWhere').textContent='Saved in this browser only.';refresh()}
-newRound();
+newRound();openSet(1);
 (async()=>{
   if(!window.claude||!window.claude.use){useLocal();return}
   const lt=setTimeout(useLocal,10000);
