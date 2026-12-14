@@ -141,8 +141,8 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 28px}
     <div class="row"><span>Words under pictures</span><div class="seg" id="sW"></div></div>
     <div class="row"><span>Shuffle card order after hiding</span><div class="seg" id="sM"></div></div>
     <div class="row"><span>Answer choices</span><div class="seg" id="sC"></div></div>
-    <div class="row"><span>Hard mode</span><div class="seg" id="sV"></div></div>
-    <p class="note">With choices off, students say the missing word and you tap "Show answer". In Hard mode a new card takes the missing card's place and the cards keep moving while students guess.</p>
+    <div class="row"><span>Crazy mode</span><div class="seg" id="sV"></div></div>
+    <p class="note">With choices off, students say the missing word and you tap "Show answer". In Crazy mode a new card takes the missing card's place and all the cards keep jumbling around while students guess.</p>
     <div class="row"><span>Answer tries</span><div class="seg" id="sR"></div></div>
     <p class="note">With "Keep trying", wrong answers turn red and students can guess again. Use "Show answer" to reveal it.</p>
     <div class="row"><span>Teams</span><div class="seg" id="sG"></div></div>
@@ -652,15 +652,13 @@ function solo(v){
 let mover=null;
 function moveCards(){
   if(G.phase!=='guess'||!S.mv){clearInterval(mover);mover=null;return}
-  const cs=[...$('grid').children],n=cs.length;if(n<2||n!==G.board.length)return;
-  const i=Math.random()*n|0;let j=Math.random()*(n-1)|0;if(j>=i)j++;
-  const a=cs[i],b=cs[j],ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
-  [G.board[i],G.board[j]]=[G.board[j],G.board[i]];
-  const t=document.createElement('i');a.before(t);b.before(a);t.replaceWith(b);
-  for(const [el,r] of [[a,ra],[b,rb]]){const q=el.getBoundingClientRect();el.style.animation='none';el.style.transition='none';el.style.transform='translate('+(r.left-q.left)+'px,'+(r.top-q.top)+'px)';el.style.zIndex=2}
-  void a.offsetWidth;
-  for(const el of [a,b]){el.style.transition='transform .6s cubic-bezier(.5,0,.3,1)';el.style.transform=''}
-  setTimeout(()=>{a.style.zIndex=b.style.zIndex=''},650);
+  const g=$('grid'),cs=[...g.children],n=cs.length;if(n<2||n!==G.board.length)return;
+  const rs=cs.map(c=>c.getBoundingClientRect());
+  let ord=shuf([...Array(n).keys()]);if(ord.every((v,k)=>v===k))ord.reverse();
+  G.board=ord.map(k=>G.board[k]);ord.forEach(k=>g.appendChild(cs[k]));
+  ord.forEach(k=>{const el=cs[k],r=rs[k],q=el.getBoundingClientRect();el.style.animation='none';el.style.transition='none';el.style.transform='translate('+(r.left-q.left)+'px,'+(r.top-q.top)+'px) '+(el.dataset.rot||'')});
+  void g.offsetWidth;
+  cs.forEach((el,k)=>{const rot='rotate('+(Math.random()*24-12).toFixed(1)+'deg) scale('+(0.9+Math.random()*.15).toFixed(2)+')';el.dataset.rot=rot;el.style.transition='transform .75s cubic-bezier(.6,-0.3,.3,1.3)';el.style.transitionDelay=(Math.random()*.15).toFixed(2)+'s';el.style.transform=rot});
 }
 function give(t){
   if(G.phase!=='reveal'||!S.team)return;
@@ -700,7 +698,7 @@ function render(){
   }
   $('score').innerHTML=S.team?['Team A','Team B'].map((t,i)=>'<button class="chip" data-team="'+i+'" aria-pressed="'+(i===G.turn)+'"'+(i===G.turn?' style="background:var(--coral);color:#fff"':'')+' title="Click to give this team the turn">'+t+' · '+G.score[i]+'</button>').join(''):'<span class="chip">Score '+G.score[0]+' / '+G.rounds+'</span>';
   if(ph==='reveal')$('nextBtn').focus();
-  if(ph==='guess'&&S.mv&&!mover)mover=setInterval(moveCards,1300);
+  if(ph==='guess'&&S.mv&&!mover)mover=setInterval(moveCards,1100);
 }
 $('act').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
