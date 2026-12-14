@@ -142,7 +142,7 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 28px}
     <div class="row"><span>Shuffle card order after hiding</span><div class="seg" id="sM"></div></div>
     <div class="row"><span>Answer choices</span><div class="seg" id="sC"></div></div>
     <div class="row"><span>Harder: no ? card</span><div class="seg" id="sV"></div></div>
-    <p class="note">With choices off, students say the missing word and you tap "Show answer". In Harder mode the missing card is removed and the other cards shuffle, so there is no ? card.</p>
+    <p class="note">With choices off, students say the missing word and you tap "Show answer". In Harder mode a new card takes the missing card's place and the cards keep moving while students guess.</p>
     <div class="row"><span>Answer tries</span><div class="seg" id="sR"></div></div>
     <p class="note">With "Keep trying", wrong answers turn red and students can guess again. Use "Show answer" to reveal it.</p>
     <div class="row"><span>Teams</span><div class="seg" id="sG"></div></div>
@@ -627,7 +627,7 @@ function hide(){
   if(G.phase!=='look')return;
   clearInterval(tick);$('timer').style.display='none';
   G.phase='hide';whoosh();$('curtain').classList.add('down');
-  hideT=setTimeout(()=>{if(S.mix||S.mv)G.board=shuf(G.board);G.phase='guess';render();$('curtain').classList.remove('down')},1700);
+  hideT=setTimeout(()=>{if(S.mix||S.mv)G.board=shuf(G.board);if(S.mv){const p=pool(),on=new Set(G.board.map(x=>x.w.toLowerCase())),op=new Set(G.opts.map(x=>x.w.toLowerCase()));const c=shuf(p.filter(x=>!on.has(x.w.toLowerCase())));G.extra=c.find(x=>!op.has(x.w.toLowerCase()))||c[0]||null}G.phase='guess';render();$('curtain').classList.remove('down')},1700);
 }
 function answer(i){
   if(G.phase!=='guess'||!G.opts[i]||G.tried.includes(i))return;
@@ -649,6 +649,19 @@ function solo(v){
   if(G.solo===1){G.score[0]++;yay()}else if(G.solo===0)nope();
   render();
 }
+let mover=null;
+function moveCards(){
+  if(G.phase!=='guess'||!S.mv){clearInterval(mover);mover=null;return}
+  const cs=[...$('grid').children],n=cs.length;if(n<2||n!==G.board.length)return;
+  const i=Math.random()*n|0;let j=Math.random()*(n-1)|0;if(j>=i)j++;
+  const a=cs[i],b=cs[j],ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+  [G.board[i],G.board[j]]=[G.board[j],G.board[i]];
+  const t=document.createElement('i');a.before(t);b.before(a);t.replaceWith(b);
+  for(const [el,r] of [[a,ra],[b,rb]]){const q=el.getBoundingClientRect();el.style.animation='none';el.style.transition='none';el.style.transform='translate('+(r.left-q.left)+'px,'+(r.top-q.top)+'px)';el.style.zIndex=2}
+  void a.offsetWidth;
+  for(const el of [a,b]){el.style.transition='transform .6s cubic-bezier(.5,0,.3,1)';el.style.transform=''}
+  setTimeout(()=>{a.style.zIndex=b.style.zIndex=''},650);
+}
 function give(t){
   if(G.phase!=='reveal'||!S.team)return;
   if(G.award===0||G.award===1)G.score[G.award]--;
@@ -669,7 +682,7 @@ function render(){
     g.innerHTML=G.board.map(x=>{
       if(x!==G.miss||ph==='look')return card(x,S.lab);
       if(ph==='reveal')return card(x,1,'found'+(G.pick===G.miss||G.shown?'':' bad'));
-      if(S.mv)return '';
+      if(S.mv)return G.extra?card(G.extra,S.lab):'';
       return '<div class="card blank"><b>?</b></div>';
     }).join('');
     if(ph==='look')m.textContent=team+'Look and remember!';
@@ -687,6 +700,7 @@ function render(){
   }
   $('score').innerHTML=S.team?['Team A','Team B'].map((t,i)=>'<button class="chip" data-team="'+i+'" aria-pressed="'+(i===G.turn)+'"'+(i===G.turn?' style="background:var(--coral);color:#fff"':'')+' title="Click to give this team the turn">'+t+' · '+G.score[i]+'</button>').join(''):'<span class="chip">Score '+G.score[0]+' / '+G.rounds+'</span>';
   if(ph==='reveal')$('nextBtn').focus();
+  if(ph==='guess'&&S.mv&&!mover)mover=setInterval(moveCards,1300);
 }
 $('act').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
