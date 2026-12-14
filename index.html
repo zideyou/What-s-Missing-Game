@@ -116,6 +116,9 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 28px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{min-height:46px;min-width:56px;padding:0 16px;border-radius:14px;border:3px solid var(--line);background:var(--card);font-weight:600}
 .seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.rng{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.rng label{display:flex;align-items:center;gap:8px;font-weight:600}
+.rng select{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:14px;min-height:46px;padding:0 12px;min-width:150px;cursor:pointer}
 .note{font-size:14px;color:var(--soft);margin:-6px 0 14px}
 .panel .go{min-width:100%;margin-top:6px}
 </style>
@@ -123,7 +126,7 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 28px}
   <div class="panel">
     <h3 id="setTitle">Game settings</h3>
     <div class="row"><span>Material</span><div class="seg" id="sMat"></div></div>
-    <div class="row"><span>Lessons</span><div class="seg" id="sL"></div></div>
+    <div class="row"><span>Lessons</span><div class="rng"><label>From <select id="sFrom" aria-label="From lesson"></select></label><label>to <select id="sTo" aria-label="To lesson"></select></label></div></div>
     <p class="note">Words without a picture (like which, it, my) show as word cards. They are skipped when words are hidden.</p>
     <div class="row"><span>Cards on the board</span><div class="seg" id="sN"></div></div>
     <div class="row"><span>Look time</span><div class="seg" id="sT"></div></div>
@@ -277,7 +280,7 @@ function newRound(){
   clearInterval(tick);clearTimeout(hideT);
   $('curtain').classList.remove('down');$('timer').style.display='none';
   const p=pool();
-  $('sub').textContent=S.mat+' · '+S.les.join(', ');
+  $('sub').textContent=S.mat+' · '+lesLabel(S.les);
   if(p.length<2){G.phase='empty';G.board=[];render();return}
   const n=Math.min(S.n,p.length);
   let key=G.queue.pop(),miss=p.find(x=>x.k===key);
@@ -376,11 +379,20 @@ const FIX=[
 ];
 let D={};
 const segBtn=(k,v,lab,on)=>'<button data-k="'+k+'" data-v="'+esc(v)+'" aria-pressed="'+on+'">'+esc(k==='mat'&&v===BUILT?'LLL1 · Look, Listen & Learn Book 1':lab)+'</button>';
+function lesLabel(a){
+  if(a.length<2)return a.join('');
+  const ls=lessOf(S.mat),i=ls.indexOf(a[0]),j=ls.indexOf(a[a.length-1]);
+  if(i>=0&&j-i+1===a.length&&a.every((l,k)=>ls[i+k]===l)){const m=/^(.*?)(\d+)$/.exec(a[0]),n=/^(.*?)(\d+)$/.exec(a[a.length-1]);if(m&&n&&m[1]===n[1])return m[1].replace(/\s*$/,'s ')+m[2]+'–'+n[2];return a[0]+' – '+a[a.length-1]}
+  return a.join(', ');
+}
 function drawSet(){
   const ms=mats();if(!ms.includes(D.mat))D.mat=ms[0];
   const ls=lessOf(D.mat);D.les=D.les.filter(l=>ls.includes(l));if(!D.les.length)D.les=ls.slice();
   $('sMat').innerHTML=ms.map(m=>segBtn('mat',m,m,D.mat===m)).join('');
-  $('sL').innerHTML=ls.map(l=>segBtn('les',l,l,D.les.includes(l))).join('')+(ls.length>1?segBtn('all','','All',false):'');
+  const fi=ls.indexOf(D.les[0]),ti=ls.indexOf(D.les[D.les.length-1]);
+  D.les=ls.slice(fi,ti+1);
+  const o=sel=>ls.map(l=>'<option'+(l===sel?' selected':'')+'>'+esc(l)+'</option>').join('');
+  $('sFrom').innerHTML=o(ls[fi]);$('sTo').innerHTML=o(ls[ti]);
   for(const [id,opts,key] of FIX)$(id).innerHTML=opts.map(([lab,v])=>segBtn(key,v,lab,D[key]===v)).join('');
 }
 function openSet(){D=JSON.parse(JSON.stringify(S));drawSet();$('veil').classList.add('open');$('startBtn').focus()}
@@ -389,10 +401,14 @@ $('veil').addEventListener('click',e=>{
   const b=e.target.closest('button[data-k]');if(!b)return;
   const k=b.dataset.k,v=b.dataset.v;
   if(k==='mat'){D.mat=v;D.les=lessOf(v)}
-  else if(k==='les'){const s=D.les.includes(v)?D.les.filter(x=>x!==v):[...D.les,v];if(s.length)D.les=s.sort(nat)}
-  else if(k==='all')D.les=lessOf(D.mat);
   else D[k]=+v;
   drawSet();
+});
+$('veil').addEventListener('change',e=>{
+  if(e.target.id!=='sFrom'&&e.target.id!=='sTo')return;
+  const ls=lessOf(D.mat);let a=ls.indexOf($('sFrom').value),b=ls.indexOf($('sTo').value);
+  if(a>b){if(e.target.id==='sFrom')b=a;else a=b}
+  D.les=ls.slice(a,b+1);drawSet();
 });
 $('startBtn').addEventListener('click',()=>{S=D;save();G.queue=[];G.score=[0,0];G.rounds=0;G.turn=0;$('veil').classList.remove('open');newRound()});
 $('setBtn').addEventListener('click',openSet);
