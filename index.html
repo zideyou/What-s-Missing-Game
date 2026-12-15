@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's missing? L17–L21</title>
+<title>What's Missing? - Word Game</title>
 <meta name="claude:search" content="A classroom What's missing? memory game for English vocabulary, with built-in words from Look, Listen &amp; Learn Books 1 and 2 (LLL1, LLL2) Lessons 1 to 120, Gloria English 1 and 2, and Gloria Beginners, plus a word bank for importing your own words sorted by material and lesson. Students study a grid of picture cards, the cards are hidden, one disappears, and they pick the missing word from four choices. Bright yellow game board with big picture cards, team scoring, a timer and settings for lessons and number of cards. Similar to a Kim's game or memory card game for ESL kids.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +34,7 @@ h1 small{display:block;font-size:16px;font-weight:500;color:var(--soft);letter-s
 .ibtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 </style>
 <header>
-  <h1>What's missing?<small id="sub">LLL1 · Lessons 17–21</small></h1>
+  <h1>What's missing?<small id="sub">GE1 · Lessons 1–28</small></h1>
   <div class="score" id="score"></div>
   <div class="tools">
     <button class="ibtn" id="bankBtn">Word bank</button>
@@ -589,7 +589,7 @@ const MORE=[['Beginners','Unit',"4:big|bad|bag|bed|dad|six|us~5:egg|dog|leg|kick
    if(window.DRAW&&DRAW[w]&&!P2[w])SV['d:'+w]=DRAW[w];
    if(p)['n','s','f','d','e'].forEach(k=>{if(p[k])x[k]=p[k]});W.push(x)})})}
 let CUST=[],ALL=W.slice(),db=null,mode='local';
-let S={mat:BUILT,les:['Lesson 17','Lesson 18','Lesson 19','Lesson 20','Lesson 21'],n:8,t:0,lab:1,mix:1,team:0,snd:1,retry:0,ch:1,mv:0};
+let S={mat:'GE1',les:Array.from({length:28},(_,i)=>'Lesson '+(i+1)),n:8,t:0,lab:1,mix:1,team:0,snd:1,retry:0,ch:1,mv:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('wm-set-v3')||'{}'))}catch(e){}
 if(S.mat==='200 Words (L17–L21)')S.mat=BUILT;
 const save=()=>{try{localStorage.setItem('wm-set-v3',JSON.stringify(S))}catch(e){}};
