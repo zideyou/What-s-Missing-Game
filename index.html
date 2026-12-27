@@ -57,7 +57,8 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 28px}
 .card .pic{height:62%;width:100%;display:grid;place-items:center}
 .card .pic svg{height:100%;width:auto;max-width:100%}
 .card .pic .emo{font-size:clamp(40px,7.5vw,92px);line-height:1;white-space:nowrap}
-.card .pic.two .emo{font-size:clamp(30px,5.6vw,70px)}
+.card .pic.two .emo{font-size:clamp(30px,5.1vw,70px)}
+.card .pic.three .emo{font-size:clamp(20px,3.2vw,50px)}
 .card .w{font-size:clamp(17px,2.3vw,28px);font-weight:600;line-height:1.1}
 .card .z{font-size:clamp(13px,1.5vw,18px);color:var(--soft)}
 .num{font-size:clamp(46px,8vw,100px);font-weight:700;color:var(--coral);line-height:1;-webkit-text-stroke:2px var(--line);paint-order:stroke fill}
@@ -82,7 +83,7 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 28px}
 .spot .cap{font-size:clamp(26px,4.4vw,52px);font-weight:700;line-height:1.1;text-align:center}
 .spot .cap.ok{color:var(--ok)}.spot .cap.bad{color:var(--coral)}
 .spot .card{height:min(64%,420px);width:auto;aspect-ratio:1/1;max-width:90%;padding:10px}
-.spot .card .pic .emo{font-size:clamp(40px,18vh,170px)}.spot .card .pic.two .emo{font-size:clamp(30px,12vh,120px)}
+.spot .card .pic .emo{font-size:clamp(40px,18vh,170px)}.spot .card .pic.two .emo{font-size:clamp(30px,12vh,120px)}.spot .card .pic.three .emo{font-size:clamp(24px,8.5vh,85px)}
 .spot .num{font-size:clamp(50px,20vh,180px)}
 .spot .txt{font-size:clamp(30px,12vh,90px)}
 .spot .card .w{font-size:clamp(20px,5.5vh,50px)}
@@ -248,7 +249,7 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 28px}
   .grid,.grid[style]{flex:1;min-height:0;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px}
   .card{aspect-ratio:auto;min-height:0;padding:3px;border-width:2px;border-radius:12px;box-shadow:0 3px 0 var(--line);gap:1px}
   .card .pic{height:auto;flex:1;min-height:0}
-  .card .pic .emo{font-size:clamp(20px,10vh,52px)}.card .pic.two .emo{font-size:clamp(16px,7.5vh,40px)}
+  .card .pic .emo{font-size:clamp(20px,10vh,52px)}.card .pic.two .emo{font-size:clamp(16px,7.5vh,40px)}.card .pic.three .emo{font-size:clamp(13px,5.4vh,28px)}
   .num{font-size:clamp(22px,11vh,56px);-webkit-text-stroke:1px var(--line)}
   .flag{width:70%;border-width:2px}
   .txt{font-size:clamp(14px,5vh,24px)}
@@ -281,7 +282,7 @@ const ci=(x,y,r,f,w)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stro
 const el=(x,y,rx,ry,f)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="'+O+'" stroke-width="2.5"/>';
 const rc=(x,y,w,h,f,r,sw)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||2)+'" fill="'+f+'" stroke="'+O+'" stroke-width="'+(sw==null?2.5:sw)+'"/>';
 const tx=(x,y,t,s,f)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+s+'" font-weight="700" fill="'+(f||O)+'" font-family="Fredoka,sans-serif">'+t+'</text>';
-const ar=(x1,y1,x2,y2,c,w)=>{c=c||RD;const a=Math.atan2(y2-y1,x2-x1),h=8,p=d=>(x2-h*Math.cos(a+d)).toFixed(1)+' '+(y2-h*Math.sin(a+d)).toFixed(1);return ln('M'+x1+' '+y1+'L'+(x2-4*Math.cos(a)).toFixed(1)+' '+(y2-4*Math.sin(a)).toFixed(1),c,w||4)+'<path d="M'+x2+' '+y2+'L'+p(.5)+'L'+p(-.5)+'Z" fill="'+c+'"/>'};
+const ar=(x1,y1,x2,y2,c,w)=>{c=c||RD;const a=Math.atan2(y2-y1,x2-x1),h=7+(w||4)*1.7,p=d=>(x2-h*Math.cos(a+d)).toFixed(1)+' '+(y2-h*Math.sin(a+d)).toFixed(1);return ln('M'+x1+' '+y1+'L'+(x2-h*.75*Math.cos(a)).toFixed(1)+' '+(y2-h*.75*Math.sin(a)).toFixed(1),c,w||4)+'<path d="M'+x2+' '+y2+'L'+p(.6)+'L'+p(-.6)+'Z" fill="'+c+'"/>'};
 // person: top of head at (x,y), ~46 tall at s=1. k: b boy, g girl, m man, w woman. a: arms 'd' down, 'u' up, 'c' hand on chest, 'p' point right, 'h' hold out
 const pe=(x,y,s,c,k,a)=>{k=k||'b';a=a||'d';let b='';
   if(k==='g'||k==='w')b+=sh(k==='w'?'M-9 6q0-11 9-11q9 0 9 11v10h-18Z':'M-8 4q8-12 16 0M-11 2a3 3 0 0 0 4 6M11 2a3 3 0 0 1-4 6','#6b3e1f',2);
@@ -539,6 +540,149 @@ D.belt=g(rc(4,40,92,20,'#6b3e1f',3)+rc(36,34,24,32,'none',3,0)+'<rect x="36" y="
 D.comb=g('<g transform="rotate(-20 50 50)">'+rc(10,30,80,16,'#ff8fa3',4)+[...Array(16)].map((_,i)=>ln('M'+(14+i*4.8).toFixed(1)+' 46v18','#ff8fa3',3)).join('')+'</g>');
 D.papaya=g(el(50,52,26,38,'#ffb347')+el(50,58,12,22,'#ff7a59')+[0,1,2,3].map(i=>ci(50,46+i*6,2,O,0)).join(''));
 D.guava=g(ci(50,54,32,'#9ccf5a')+ln('M50 22q2-8 8-12',O,3)+sh('M54 14q14-8 18 4q-12 4-18-4Z',GR,2)+ci(40,46,4,'#c3e88d',0));
+// pictures for one exact meaning (from the Chinese vocab sheets); used through MEAN with *name
+const T=(k,s)=>{D['~'+k]=g(s)},gd=ln('M4 90h92',O,3),okc=(x,y,r)=>ci(x,y,r||12,GR)+ln('M'+(x-6)+' '+y+'l4 5l8-10',WH,4),noc=(x,y,r)=>ci(x,y,r||12,RD)+ln('M'+(x-5)+' '+(y-5)+'l10 10M'+(x+5)+' '+(y-5)+'l-10 10',WH,4);
+const face=(b,sk)=>ci(50,52,34,sk||SK)+b,ey=ci(38,46,3,O,0)+ci(62,46,3,O,0),hs=(x,y,s,c)=>A(x,y,s,sh('M-14 0L0-12L14 0Z',c||RD)+rc(-11,0,22,18,'#fff3c4')+rc(-4,7,8,11,BR,1,2));
+T('fly',sh('M22 58q16-14 34-6l14-10q10-4 14 6l8 4l-9 3q-6 14-24 14q-22 2-37-11Z','#4cc3ff')+sh('M44 54Q34 26 14 20q2 26 22 36Z','#8ed8ff')+sh('M50 52Q58 24 80 14q0 26-18 38Z','#8ed8ff')+ci(80,46,2,O,0)+ln('M8 76h18M14 86h22',BL,3));
+T('thislike',ap(26,52,17)+ci(76,52,17,RD)+ln('M44 48q3-5 6 0t6 0M44 58q3-5 6 0t6 0',O,3));
+T('return',gd+hs(24,66,1.4)+pe(72,48,.9,GR,'b')+ln('M80 36Q62 8 34 28',RD,5)+'<path d="M26 36L30 20L42 32Z" fill="'+RD+'"/>');
+T('turns',pe(22,40,1,BL,'b','u')+pe(78,40,1,PK,'g')+ln('M30 28Q50 8 68 26',RD,4)+'<path d="M75 33L63 29L72 20Z" fill="'+RD+'"/>'+ln('M70 90Q50 100 32 90',BL,4)+'<path d="M24 86L36 84L31 95Z" fill="'+BL+'"/>'+rc(42,56,16,16,WH,3,2)+ci(50,64,2.5,RD,0));
+T('bookcover',rc(26,12,54,74,BL,4)+rc(26,12,9,74,'#154a99',3)+rc(42,24,30,14,WH,2,2)+ci(57,60,11,YL,2)+ar(4,50,38,50,'#ff9f1c',5));
+const gear=(x,y,r,c)=>[0,1,2,3,4,5,6,7].map(i=>'<rect x="'+(x-r*.2)+'" y="'+(y-r*1.3)+'" width="'+r*.4+'" height="'+r*.5+'" fill="'+c+'" stroke="'+O+'" stroke-width="2" transform="rotate('+i*45+' '+x+' '+y+')"/>').join('')+ci(x,y,r,c)+ci(x,y,r*.35,WH);
+T('running',gear(36,58,20,YL)+gear(72,36,14,'#8ecae6')+ln('M10 34Q18 16 38 18',RD,4)+'<path d="M46 20L34 11L34 26Z" fill="'+RD+'"/>'+okc(80,80,11));
+T('littlewater',sh('M27 14L36 90H64L73 14Z','#eef7ff')+sh('M34.8 80L36 90H64L65.2 80Z','#4cc3ff')+ar(92,64,72,82,RD,4));
+T('shortperson',gd+pe(28,18,1.55,GY,'b')+pe(70,53,.8,BL,'b')+ar(70,24,70,48,'#ff9f1c',5));
+T('tallperson',gd+pe(34,18,1.55,BL,'b')+pe(76,53,.8,GY,'b')+ar(8,86,8,16,'#ff9f1c',5));
+T('big',ci(38,54,32,BL)+ci(86,80,6,BL)+ar(38,2,38,20,'#ff9f1c',5));
+T('small',ci(34,58,30,GY)+ci(83,78,9,BL)+ar(83,36,83,66,'#ff9f1c',5));
+T('strong',gd+pe(50,36,1.15,RD,'m','u')+ln('M12 38h76',O,4)+rc(8,22,9,32,'#333',2)+rc(83,22,9,32,'#333',2));
+T('heavy',sh('M22 40h56l12 48h-80Z','#555')+ln('M38 40q-4-24 12-24q16 0 12 24',O,6)+tx(50,72,'100 kg',17,WH));
+T('able',gd+bx(36,66,28,23)+pe(50,12,1.05,GR,'b','u')+ln('M12 84Q20 22 40 20M62 20Q82 24 86 60',BL,3,'5 4')+okc(84,76));
+T('unable',gd+bx(48,46,38,43)+pe(24,44,1,GR,'b')+noc(66,24));
+T('lightfire',rc(56,44,22,46,'#fff3c4',3)+ln('M67 44v-9',O,3)+sh('M67 12q12 14 0 24q-12-10 0-24Z','#ff9f1c',2)+ln('M10 62L46 30',BR,5)+sh('M50 14q10 12-2 20q-12-6 2-20Z',RD,2));
+T('match',ln('M26 88L54 42',BR,8)+sh('M58 8q22 22 2 40q-24-6-2-40Z','#ff9f1c')+sh('M58 24q9 12 1 20q-12-4-1-20Z',YL,1.5)+rc(62,64,32,24,BL,3)+rc(62,80,32,8,'#5a3418',1,2));
+T('hmm',pe(34,28,1.35,GR,'b','c')+sh('M52 12h42v26h-26l-9 8v-8h-7Z',WH)+ci(62,25,3,O,0)+ci(73,25,3,O,0)+ci(84,25,3,O,0));
+T('correct',rc(18,8,64,82,WH,4)+ln('M30 24h40M30 36h40M30 48h24',GY,4)+ln('M34 66l12 14l26-34',GR,9));
+T('this',pe(26,26,1.2,BL,'b','p')+ap(60,60,14)+ar(60,18,60,40,'#ff9f1c',5));
+T('that',pe(16,44,.9,BL,'b','p')+ln('M34 56h36',O,2,'4 4')+ap(84,56,10)+ar(84,18,84,40,'#ff9f1c',5));
+T('you',pe(26,30,1.15,GY,'b','p')+pe(74,30,1.15,RD,'g')+ar(74,2,74,25,'#ff9f1c',5));
+T('your',pe(20,34,1,GY,'b','p')+pe(62,34,1,RD,'g','h')+ball(82,64,9)+ar(82,26,82,50,'#ff9f1c',5));
+T('open',rc(30,8,48,82,'#bde3ff',2)+sh('M30 8L8 20V98L30 90Z',BR)+ci(14,58,2.5,YL,1.5)+ar(66,50,40,50,RD,5)+gd);
+T('shut',rc(28,8,48,82,BR,2)+rc(35,16,34,26,'#c98a4b',2,2)+rc(35,50,34,32,'#c98a4b',2,2)+ci(70,48,3.5,YL,2)+ln('M88 26Q98 40 88 56',RD,4)+'<path d="M80 62L94 60L86 48Z" fill="'+RD+'"/>'+gd);
+const fam=(m,w,b,gi,x)=>pe(18,26,1.05,m,'m')+pe(82,26,1.05,w,'w')+pe(40,44,.8,b,'b')+pe(61,44,.8,gi,'g')+ar(x,x===18||x===82?0:12,x,x===18||x===82?21:38,'#ff9f1c',5);
+T('son',fam(GY,GY,BL,GY,40));T('daughter',fam(GY,GY,GY,PK,61));
+T('parents',fam(BL,PU,GY,GY,18)+ar(82,0,82,21,'#ff9f1c',5));
+const cpl=(a,b,x)=>pe(30,24,1.35,a,'m')+pe(70,24,1.35,b,'w')+sh('M50 26q-10-10-10-3q0 6 10 12q10-6 10-12q0-7-10 3Z',RD,1.5)+ar(x,0,x,20,'#ff9f1c',5);
+T('husband',cpl(BL,GY,30));T('wife',cpl(GY,PU,70));
+T('kind',pe(26,30,1.15,GR,'b','h')+pe(76,30,1.15,PK,'g')+ln('M50 66V48',GR,3)+[[50,38],[44,43],[56,43],[47,49],[53,49]].map(([x,y])=>ci(x,y,4,'#ff8fa3',1)).join('')+ci(50,44,3,YL,1)+sh('M50 14q-9-9-9-2q0 5 9 11q9-6 9-11q0-7-9 2Z',RD,1.5));
+T('track',rc(4,20,92,64,RD,32)+rc(12,28,76,48,'none',24,1.5)+rc(20,36,60,32,GR,16)+ci(50,52,7,'none',1.5)+ln('M50 36v32',WH,2)+A(72,4,.55,pe(0,0,1,BL,'b','u')));
+const sit=gd+rc(58,26,7,62,BR,2)+rc(34,58,31,7,BR,2)+rc(34,65,6,23,BR,2)+rc(44,34,14,25,BL,5)+ln('M50 56H34V80',"#3b4a8c",7)+ln('M46 42L34 52',SK,4)+ci(50,24,10,SK)+sh('M40 22q0-12 11-12q10 0 9 12q-9-5-20 0Z','#3b2414',2)+ci(45,25,1.5,O,0);
+T('sit',sit);T('sitdown',sit+ar(82,22,82,60,RD,6));
+T('standup',gd+rc(66,30,7,58,BR,2)+rc(46,60,27,7,BR,2)+rc(46,66,6,22,BR,2)+pe(30,24,1.4,BL,'b')+ar(88,66,88,24,GR,6));
+T('sell',pe(28,18,1,GR,'m')+pe(82,30,.95,PK,'g','c')+rc(8,56,50,34,'#c98a4b',2)+ap(18,50,6)+ap(33,50,6)+ap(48,50,6)+rc(17,64,32,18,WH,2,2)+tx(33,78,'$5',14,RD)+ci(61,40,6,YL,2)+ar(74,22,46,22,GR,4));
+const tag=(t,c,s)=>'<g transform="rotate(-12 50 50)">'+sh('M8 50L28 26H92V74H28Z',c)+ci(26,50,5,WH)+tx(61,59,t,s,WH)+'</g>';
+T('discount',tag('-20%',RD,22));T('sale',sh('M50 4L60 18L77 12L79 30L96 36L86 50L96 64L79 70L77 88L60 82L50 96L40 82L23 88L21 70L4 64L14 50L4 36L21 30L23 12L40 18Z',RD)+tx(50,58,'-50%',23,YL));T('price',tag('$10',GR,24));
+T('sticker',sh('M50 8L62 36L92 39L69 59L76 88L50 72L24 88L31 59L8 39L38 36Z',YL,3)+sh('M69 59L76 88L62 80Q60 66 69 59Z',WH)+ci(42,48,3,O,0)+ci(58,48,3,O,0)+ln('M42 57q8 7 16 0',O,2.5));
+T('twins',pe(30,20,1.45,RD,'g')+pe(70,20,1.45,RD,'g')+tx(50,60,'=',22,O));
+T('stage',rc(4,8,92,82,'#3b2a4a',2)+rc(4,74,92,16,'#c98a4b',2)+pe(38,30,.95,BL,'b','u')+pe(64,30,.95,PK,'g','p')+sh('M4 8H26Q22 50 14 74H4Z',RD)+sh('M96 8H74Q78 50 86 74H96Z',RD)+sh('M4 8H96V16Q50 30 4 16Z',RD));
+T('play',gd+pe(20,40,1,BL,'b','u')+pe(80,40,1,PK,'g','u')+ball(50,30,10)+ln('M30 34Q38 16 44 22M56 22Q64 16 70 34',GY,2.5,'4 3'));
+T('today',page('#ffd166',ci(50,58,13,RD)+ln('M44 58l5 5l8-10',WH,4)));
+T('hairbrushes',[[-24,30,PK],[24,70,BL]].map(([r,x,c])=>'<g transform="rotate('+r+' '+x+' 50)">'+rc(x-5,48,10,42,c,5)+el(x,30,14,22,c)+el(x,30,9,16,'#fff7e6')+[-6,0,6].map(a=>[22,30,38].map(b=>ci(x+a*.8,b,1.4,O,0)).join('')).join('')+'</g>').join(''));
+T('sky','<rect x="4" y="8" width="92" height="82" rx="6" fill="#6ec6ff" stroke="'+O+'" stroke-width="2.5"/>'+ci(78,26,9,YL)+[[32,38,1],[64,62,.8]].map(([x,y,s])=>A(x,y,s,'<g fill="#fff"><circle cx="-12" cy="2" r="9"/><circle cx="0" cy="-5" r="12"/><circle cx="13" cy="2" r="9"/><rect x="-14" y="0" width="29" height="11" rx="5"/></g>')).join(''));
+T('line',gd+[[12,RD,'b'],[31,PK,'g'],[50,GR,'b'],[69,PU,'g'],[88,BL,'b']].map(([x,c,k])=>pe(x,46,.9,c,k)).join(''));
+T('coat',sh('M36 10L18 22L10 58L22 60L26 42V92H74V42L78 60L90 58L82 22L64 10L50 22Z','#a9774a')+ln('M50 22V92',O,2.5)+sh('M36 10L50 22L44 38L30 20ZM64 10L50 22L56 38L70 20Z','#8a5a32',2)+[46,58,70].map(y=>ci(56,y,2.5,O,0)).join('')+ln('M32 62h10M60 62h8',O,2.5));
+T('flat',rc(8,20,84,9,'#d99a5b',2)+okc(80,42,9)+sh('M8 84Q18 58 30 76T54 72T76 76T92 84Z','#d99a5b')+noc(80,60,9)+ln('M14 14h72',BL,2.5,'5 4'));
+T('innertube',ci(50,50,40,'#444',3)+ci(50,50,20,WH,3)+ln('M22 34Q30 20 46 18',GY,4)+rc(47,64,6,12,YL,1,2));
+T('thick',rc(10,24,46,50,RD,3)+rc(15,30,41,38,WH,1,1.5)+[36,42,48,54,60].map(y=>ln('M17 '+y+'h38',GY,1.5)).join('')+rc(68,62,24,12,GY,2)+ar(4,74,4,24,'#ff9f1c',4)+ln('M4 90h92',O,3)+ln('M0 0',O,0));
+T('bookshelf',rc(8,6,84,86,'#c98a4b',2)+[12,40,68].map((y,j)=>rc(13,y,74,22,'#7a4a22',1,1.5)+[0,1,2,3,4,5,6].map(i=>rc(15+i*10,y+(i+j)%3*2+1,8.5,21-(i+j)%3*2,[RD,BL,GR,YL,PU,PK,TL][(i+j*2)%7],1,1.5)).join('')).join(''));
+T('president',pe(50,8,1.3,'#1d3557','m')+ln('M50 32v10',RD,4)+sh('M24 52h52l-6 40h-40Z','#c98a4b')+sh('M50 58l4 9l10 1l-8 6l3 10l-9-6l-9 6l3-10l-8-6l10-1Z',YL,1.5)+ln('M36 52l-4-12M64 52l4-12',O,2.5)+ln('M88 90V14',O,3)+sh('M88 14H70V28H88Z',BL,2));
+T('lake',rc(4,10,92,80,'#8fcf7a',6)+sh('M20 56Q18 34 44 38Q62 26 80 42Q94 58 74 70Q48 84 28 72Q18 66 20 56Z','#4cc3ff')+ln('M34 54q5-4 10 0t10 0M52 64q5-4 10 0t10 0',WH,2.5)+[[16,30],[30,24],[84,28]].map(([x,y])=>rc(x-2,y,4,8,BR,0,1.5)+sh('M'+(x-8)+' '+y+'L'+x+' '+(y-15)+'L'+(x+8)+' '+y+'Z',GR,2)).join(''));
+T('stick',sh('M12 80L70 20L78 6L84 10L78 24L92 26L90 32L74 32L20 88Z','#a06a3a')+ln('M28 72l8-8M44 56l8-8',"#7a4a22",2.5));
+T('branch',ln('M4 74Q40 66 92 34',"#8b5a2b",8)+ln('M34 67Q44 50 46 32M62 54Q74 62 84 74',"#8b5a2b",5)+[[46,26,0],[34,46,-50],[56,40,50],[90,28,40],[86,80,130],[70,70,170],[18,58,-20]].map(([x,y,r])=>'<g transform="translate('+x+' '+y+') rotate('+r+')">'+sh('M0 9Q-9 0 0-11Q9 0 0 9Z',GR,2)+'</g>').join(''));
+T('bottle',sh('M42 10h16v20q10 8 10 20v38q0 5-5 5H37q-5 0-5-5V50q0-12 10-20Z','#9fe0c0')+rc(40,5,20,9,RD,2)+rc(32,56,36,20,WH,1,2)+ln('M39 46v36',WH,3));
+T('cork',sh('M30 22h40l-6 62h-28Z','#d9a066')+el(50,22,20,6,'#ecc08c')+[[42,40],[56,48],[46,60],[55,70],[60,34]].map(([x,y])=>ci(x,y,2,'#8a5a32',0)).join(''));
+T('help',gd+pe(18,38,1.1,BL,'b','h')+pe(82,38,1.1,PK,'g','c')+bx(30,52,40,26)+sh('M50 22q-10-10-10-3q0 6 10 12q10-6 10-12q0-7-10 3Z',RD,1.5));
+T('drawlot',bx(22,52,56,40)+rc(38,50,24,6,O,2,0)+ln('M92 10L64 28',SK,12)+ci(60,30,8,SK)+'<g transform="rotate(-14 52 38)">'+rc(43,26,18,26,YL,2)+tx(52,45,'7',15,RD)+'</g>'+ar(20,46,20,16,RD,5));
+T('hair',sh('M18 92Q8 10 50 8Q92 10 82 92Z','#6b3e1f')+ci(50,50,24,SK)+sh('M26 48Q28 22 50 22Q72 22 74 48Q62 42 56 30Q46 44 26 48Z','#6b3e1f',2)+ci(42,54,2.5,O,0)+ci(58,54,2.5,O,0)+ln('M44 63q6 5 12 0',O,2)+ar(2,20,20,34,'#ff9f1c',5));
+T('more',ap(18,56,10)+ar(32,56,48,56,RD,5)+[[62,36],[82,36],[62,58],[82,58],[62,80],[82,80]].map(([x,y])=>ap(x,y,9)).join(''));
+T('lamp',sh('M34 10h32l16 36H18Z',YL)+ln('M50 46v34',O,5)+el(50,84,24,7,BL)+ln('M66 48v12',O,2)+ci(66,62,2.5,RD,1.5)+ln('M24 54l-6 10M38 54l-2 10M80 54l4 10','#ff9f1c',3));
+const plt=ci(50,50,42,WH)+ci(50,50,33,'none',2)+ci(50,50,37.5,'none',0)+'<circle cx="50" cy="50" r="37.5" fill="none" stroke="#5aa9e6" stroke-width="5"/>'+ci(50,50,26,'#f4f8fb',2);
+T('plate',plt);
+T('nothing',sh('M16 40h68v48H16Z','#d99a5b')+sh('M16 40L28 28H72L84 40Z','#7a4a22')+ln('M16 40L4 30M84 40l12-10',O,3)+'<circle cx="50" cy="16" r="9" fill="none" stroke="'+GY+'" stroke-width="3" stroke-dasharray="5 4"/>'+ln('M40 60l20 16M60 60l-20 16',RD,4));
+T('order',[0,1,2].map(i=>rc(4+i*33,34,24,30,[RD,YL,GR][i],4)+tx(16+i*33,57,i+1,22,i===1?O:WH)).join('')+ar(26,22,42,22,O,3)+ar(60,22,76,22,O,3));
+T('congee',ln('M34 30q-5-7 0-13M50 28q-5-7 0-13M66 30q-5-7 0-13',GY,3)+sh('M8 46H92Q88 86 60 88H40Q12 86 8 46Z',BL)+el(50,46,42,11,'#fffaf0')+[[34,45],[48,49],[62,44],[52,42],[70,48]].map(([x,y])=>el(x,y,2.5,1.2,WH).replace('2.5"/>','1"/>')).join('')+ln('M66 44L90 18',GY,5));
+T('cube',sh('M50 8L88 28L50 48L12 28Z','#a9dcff')+sh('M12 28L50 48V92L12 70Z','#4cc3ff')+sh('M88 28L50 48V92L88 70Z',BL));
+T('huge',gd+ci(58,48,40,PU)+ln('M34 30q8-12 20-12',WH,4)+A(10,68,.46,pe(0,0,1,RD,'b','u')));
+T('fail',rc(18,6,64,86,WH,4)+tx(50,42,'35',30,RD)+ln('M34 48h32M34 53h32',RD,2.5)+ln('M30 66h40M30 76h28',GY,3)+noc(78,80,13));
+const fc=face(ey+sh('M16 48Q16 14 50 14Q84 14 84 48Q68 30 50 30Q32 30 16 48Z','#3b2414'));
+T('measles',fc+ln('M40 72q10-7 20 0',O,3)+[[30,56],[36,64],[64,60],[70,54],[50,54],[58,78],[42,80],[46,38],[60,38],[72,66],[27,66]].map(([x,y])=>ci(x,y,2.8,RD,0)).join(''));
+T('mumps',ci(22,68,16,'#f3a48a')+ci(78,68,16,'#f3a48a')+fc+ln('M42 70q8-5 16 0',O,3)+'<circle cx="20" cy="70" r="9" fill="#f07a68"/><circle cx="80" cy="70" r="9" fill="#f07a68"/>'+ln('M4 50l6 6M96 50l-6 6M0 72h4M100 72h-4',RD,3));
+T('sorethroat',rc(38,70,24,26,SK,4)+ci(50,42,30,SK)+sh('M20 38Q20 8 50 8Q80 8 80 38Q66 24 50 24Q34 24 20 38Z','#3b2414')+ci(40,42,2.5,O,0)+ci(60,42,2.5,O,0)+ln('M34 37l10-3M66 37l-10-3',O,2.5)+el(50,58,6,5,'#7a1f1f')+'<circle cx="50" cy="83" r="9" fill="'+RD+'"/>'+ln('M28 74l7 5M26 90l8-3M72 74l-7 5M74 90l-8-3',RD,3.5));
+T('headache',fc+ln('M34 42l9-4M66 42l-9-4',O,3)+ln('M40 72q10-8 20 0',O,3)+[[18,14],[50,4],[82,14]].map(([x,y])=>sh('M'+x+' '+(y-2)+'l-6 10h5l-3 9l10-12h-6l4-7Z',YL,1.5)).join(''));
+T('sweater',sh('M36 14Q50 24 64 14L82 24L94 62L80 66L74 48V88H26V48L20 66L6 62L18 24Z',RD)+ln('M26 80h48M7 57l14 4M93 57l-14 4',O,2)+ln('M28 48l6-7l6 7l6-7l6 7l6-7l6 7l8-7',WH,4)+ln('M36 14Q50 30 64 14',O,5));
+T('carpet','<g transform="translate(0 6)">'+sh('M22 24H78L96 72H4Z',RD)+sh('M30 32H70L82 64H18Z','none',2).replace('fill="none"','fill="#f4a261"')+sh('M50 37L66 48L50 59L34 48Z',BL,2)+ln('M4 72v8M14 72v8M24 72v8M34 72v8M44 72v8M54 72v8M64 72v8M74 72v8M84 72v8M96 72v8',O,2)+'</g>');
+T('pattern',rc(8,8,84,84,'#fff7cc',4)+[0,1,2,3].map(r=>[0,1,2,3].map(c=>{const x=20+c*20,y=20+r*20;return (r+c)%2?ci(x,y,6,RD,1.5):sh('M'+x+' '+(y-7)+'l7 7l-7 7l-7-7Z',BL,1.5)}).join('')).join(''));
+T('language',sh('M4 10h44v32H26l-10 9v-9H4Z',WH)+tx(26,34,'Hi!',19,BL)+sh('M52 26h44v32H86v9l-10-9H52Z',YL)+tx(74,49,'你好',17,RD)+sh('M14 58h46v28H34l-9 8v-8H14Z','#d9f2e0')+tx(37,78,'Hola',16,GR));
+T('grass',[8,18,28,38,48,58,68,78].map((x,i)=>sh('M'+x+' 90Q'+(x+4)+' 60 '+(x-4+i%3*6)+' '+(34+i*7%18)+'Q'+(x+14)+' 56 '+(x+13)+' 90Z',i%2?GR:'#6fcf6a',2)).join('')+gd);
+T('seeds',[[26,30,-30],[56,24,20],[78,46,60],[34,60,10],[60,58,-40],[46,82,70],[78,78,-10]].map(([x,y,r])=>'<g transform="translate('+x+' '+y+') rotate('+r+')">'+sh('M0-12Q11 2 0 11Q-11 2 0-12Z','#a9774a')+ln('M0-6v9','#f3e2c0',2)+'</g>').join(''));
+T('move',gd+'<rect x="8" y="52" width="30" height="36" fill="#f6ead9" stroke="'+GY+'" stroke-width="2.5" stroke-dasharray="5 4"/>'+bx(62,52,30,36)+ar(24,34,78,34,RD,6));
+T('cup',sh('M18 26H70V70Q70 86 56 86H32Q18 86 18 70Z',BL)+ln('M70 38Q92 36 88 54Q86 68 70 66',O,9)+ln('M70 38Q92 36 88 54Q86 68 70 66',BL,4.5)+el(44,26,26,6,'#eef7ff'));
+T('wallet',rc(8,28,84,54,'#8b5a2b',7)+rc(20,18,56,24,'#7bc96f',2)+rc(8,34,84,48,'#8b5a2b',7)+ln('M14 40h72M14 76h72','#e9c9a0',1.5,'4 3')+rc(66,50,30,16,'#6b3e1f',6)+ci(76,58,3.5,YL,2));
+T('mop',ln('M66 6L44 60',"#c98a4b",6)+rc(32,56,24,9,BL,2)+[28,34,40,46,52,58].map((x,i)=>ln('M'+(34+i*4)+' 65Q'+(x-4)+' 76 '+(x-8+i*3)+' 90','#d7dbe0',6)).join('')+ln('M26 92h52',O,2)+rc(70,62,24,28,'#4cc3ff',3)+ln('M70 62Q82 44 94 62',O,2.5));
+T('downstairs',ln('M4 90h92',O,3)+sh('M10 90V26H28V42H46V58H64V74H90V90Z','#d99a5b')+ar(40,22,78,58,RD,6)+pe(74,42,.68,BL,'b'));
+T('swingbat',gd+pe(34,38,1.1,BL,'b','p')+'<g transform="rotate(40 52 54)">'+rc(48,14,8,42,BR,4,2)+'</g>'+ln('M30 16Q66 -2 88 34',RD,4)+'<path d="M92 44L80 34L93 29Z" fill="'+RD+'"/>');
+T('attic',gd+rc(18,50,64,40,GY)+sh('M8 50L50 8L92 50Z',YL,3)+rc(43,28,14,13,WH,1,2)+rc(28,60,14,14,WH,1,2)+rc(56,62,14,28,'#eee',1,2)+ar(96,8,74,24,'#ff5a1f',5));
+T('boil',ln('M34 22q-5-8 0-16M50 20q-5-8 0-16M66 22q-5-8 0-16',GY,3.5)+rc(20,34,60,36,'#a7b0b8',4)+ln('M20 42H8M80 42h12',O,6)+el(50,34,30,7,'#8ed8ff')+ci(40,32,3.5,WH,1.2)+ci(52,35,3,WH,1.2)+ci(62,31,4,WH,1.2)+[34,50,66].map(x=>sh('M'+x+' 74q9 10 0 19q-9-9 0-19Z','#ff7a1f',1.5)).join(''));
+T('across',rc(38,4,24,92,'#777',0,2)+ln('M50 10v80',WH,2.5,'7 6')+hs(18,46,1.15,RD)+hs(82,46,1.15,BL)+ar(34,30,64,30,'#ff9f1c',4)+ar(66,74,36,74,'#ff9f1c',4));
+T('pajamas',sh('M36 6L20 12L10 38L22 42L26 32V54H74V32L78 42L90 38L80 12L64 6L50 14Z','#9ec5fe')+ln('M50 14V54',O,2)+sh('M28 58H72L76 94H56L50 72L44 94H24Z','#9ec5fe')+[[36,26],[64,30],[40,46],[62,46],[36,72],[64,74],[34,86],[67,87]].map(([x,y])=>sh('M'+x+' '+(y-4)+'a4 4 0 1 0 4 5a3.5 3.5 0 0 1-4-5Z',YL,1)).join(''));
+T('nail','<g transform="rotate(35 50 50)">'+el(50,14,16,5,'#c0c4c9')+sh('M45 17h10v58l-5 14l-5-14Z','#a7adb3')+ln('M48 24v44',WH,2)+'</g>');
+T('pillow',sh('M10 28Q50 14 90 28Q80 50 90 74Q50 88 10 74Q20 50 10 28Z','#eaf4ff',3)+ln('M40 44Q50 58 62 44',"#9ab",3)+ln('M50 4v18',SK,12)+ci(50,24,7,SK)+ln('M30 60q20 8 40 0',GY,2.5));
+T('moth',sh('M48 40Q22 12 8 30Q8 54 44 56Z','#b08d63')+sh('M52 40Q78 12 92 30Q92 54 56 56Z','#b08d63')+sh('M44 54Q20 62 26 82Q42 84 49 62Z','#cdb089')+sh('M56 54Q80 62 74 82Q58 84 51 62Z','#cdb089')+ci(26,38,5,'#5a3f22',2)+ci(74,38,5,'#5a3f22',2)+el(50,52,6,20,'#7a5a38')+ln('M47 34Q38 22 34 18M53 34Q62 22 66 18',O,2.5)+ln('M40 28l-6 1M37 23l-6 1M60 28l6 1M63 23l6 1',O,1.5));
+T('poor',pe(50,14,1.5,'#9a8f80','m')+sh('M32 54l-12 4l6 12l10-6Z',WH,2)+sh('M68 54l12 4l-6 12l-10-6Z',WH,2)+ln('M46 50l4 4l-4 4',O,1.5)+noc(84,24,11)+tx(84,48,'$',16,'#8a7a00'));
+T('pour','<g transform="rotate(50 34 30)">'+rc(18,12,32,40,'#8ed8ff',4)+ln('M18 20Q4 20 6 34Q8 44 18 42',O,4)+'</g>'+ln('M62 38Q70 44 70 62','#4cc3ff',7)+sh('M54 58L58 92H82L86 58Z','#eef7ff')+sh('M56 74L58 92H82L84 74Z','#4cc3ff',2));
+T('bench',gd+rc(8,28,84,9,'#c98a4b',2)+rc(8,41,84,9,'#c98a4b',2)+rc(4,56,92,9,'#c98a4b',2)+ln('M18 28V88M82 28V88',O,5));
+T('special',[[18,24],[50,24],[82,24],[18,76],[50,76],[82,76],[18,50],[82,50]].map(([x,y])=>ci(x,y,9,GY,2)).join('')+sh('M50 34l5 11l12 1l-9 8l3 12l-11-6l-11 6l3-12l-9-8l12-1Z',YL));
+T('corner',sh('M50 10V62L4 90V10Z','#ffe9b8')+sh('M50 10V62L96 90V10Z','#ffd98a')+sh('M50 62L4 90V96H96V90Z','#c98a4b')+ci(50,60,11,'none',3).replace(O,RD)+ar(50,16,50,46,RD,5));
+T('broken',sh('M18 26H46L40 42L50 52L42 66L48 86H32Q18 86 18 70Z',BL)+'<g transform="translate(6 2) rotate(8 60 50)">'+sh('M52 26H70V70Q70 86 56 86H54L48 66L56 52L46 42Z',BL)+ln('M70 40Q88 40 84 54Q82 64 70 62',O,6)+'</g>'+sh('M44 94l5-6l5 6Z',BL,1.5)+sh('M76 92l4-7l5 7Z',BL,1.5));
+T('pram',sh('M14 44H84Q82 74 58 74H40Q18 72 14 44Z',BL)+sh('M48 44V12Q18 12 14 44Z','#8ecae6')+ln('M48 44L24 22',O,2)+ln('M84 44L96 26',O,5)+ln('M34 74l-4 8M64 74l4 8',O,3)+ci(28,86,8,GY)+ci(70,86,8,GY)+ci(62,38,8,SK,2)+ci(60,37,1.2,O,0)+ci(65,37,1.2,O,0));
+T('cotton',ln('M50 92Q46 74 50 58',"#8b5a2b",5)+sh('M50 70Q24 72 22 52Q36 50 50 66Q64 50 78 52Q76 72 50 70Z','#a9774a')+ci(34,42,15,WH)+ci(66,42,15,WH)+ci(50,28,16,WH)+ci(50,50,15,WH)+'<circle cx="50" cy="41" r="13" fill="#fff"/>');
+T('missing',[[20,30],[50,30],[80,30],[20,72],[80,72]].map(([x,y])=>ap(x,y,12)).join('')+'<circle cx="50" cy="72" r="13" fill="none" stroke="'+RD+'" stroke-width="3" stroke-dasharray="5 4"/>');
+T('bathrobe',sh('M36 8L16 20L8 56L24 60L28 44V94H72V44L76 60L92 56L84 20L64 8L50 40Z','#ffd6e0')+ln('M36 8L56 52M64 8L48 40',O,2.5)+rc(28,52,44,8,PK,1)+ln('M46 60l-5 18M50 60l3 16',O,5)+ln('M46 60l-5 17M50 60l3 15',PK,3));
+T('flute','<g transform="rotate(-30 50 50)">'+rc(2,44,96,12,'#cfd6dd',5)+ln('M22 43v14M66 43v14',O,2)+el(13,48,4,2.5,O)+[32,40,48,56,74,82].map(x=>ci(x,50,2.8,WH,1.8)).join('')+'</g>'+tx(24,30,'♪',24,PU)+tx(80,84,'♫',22,PU));
+T('sailor',pe(50,20,1.45,WH,'m')+rc(38,14,24,8,WH,3)+sh('M41 40L50 54L59 40Z',BL,2)+A(82,64,1,ci(0,-14,4,'none',3)+ln('M0-10V16M-8-3H8M-13 6Q-10 17 0 17Q10 17 13 6',BL,4)));
+T('horsecart',gd+rc(46,44,48,24,'#c98a4b',2)+ln('M46 56h48',O,1.5)+ln('M46 60L22 58',O,3)+ci(72,76,14,'#e9c46a')+ln('M72 62v28M58 76h28M62 66l20 20M82 66l-20 20',O,1.5)+sh('M10 56Q26 50 38 56L38 88H33V70H18V88H13V66L8 52L2 54L0 46L10 34L14 36Z','#8b5a2b')+ln('M12 38Q18 44 16 54',O,4)+ci(8,43,1.3,O,0));
+T('donkey',gd+sh('M26 48Q52 42 78 48L80 88H72L70 68H42L40 88H32L30 64L24 52Z','#9a9fa6')+ln('M79 50Q90 58 86 72',O,3)+sh('M30 52L18 58Q6 60 6 50L20 34Q30 30 36 48Z','#9a9fa6')+sh('M22 34Q14 16 18 6Q28 14 28 32Z','#9a9fa6')+sh('M29 33Q30 14 38 8Q42 20 35 36Z','#9a9fa6')+el(9,54,4,4,WH)+ci(20,43,2,O,0)+ln('M37 38Q42 42 44 47',O,4));
+T('streetlight','<rect x="2" y="6" width="96" height="86" rx="4" fill="#24365e"/>'+rc(0,88,100,8,'#555',0,1)+ln('M30 90V22Q32 12 46 12H62',GY,5)+sh('M56 12H78L74 22H60Z','#888')+'<path d="M60 22H74L92 88H42Z" fill="#ffe680" opacity=".6"/>'+ci(67,24,4,YL,1)+ci(16,18,2,WH,0)+ci(88,32,2,WH,0));
+T('fence',rc(4,42,92,8,WH,1)+rc(4,66,92,8,WH,1)+[8,26,44,62,80].map(x=>sh('M'+x+' 90V30L'+(x+6)+' 20L'+(x+12)+' 30V90Z','#fffaf0')).join('')+ln('M2 91h96',GR,5));
+T('million',rc(4,26,92,48,'#7bc96f',5)+rc(9,31,82,38,'none',3,1.5)+tx(50,57,'1,000,000',17,O));
+T('iodine',rc(38,6,24,16,'#333',2)+sh('M34 22h32q6 6 6 14v50q0 6-6 6H34q-6 0-6-6V36q0-8 6-14Z','#8a3b12')+rc(28,44,44,28,WH,0,2)+'<path d="M46 48h8v7h7v7h-7v7h-8v-7h-7v-7h7Z" fill="'+RD+'"/>');
+T('eu','<rect x="6" y="20" width="88" height="60" rx="3" fill="#003399" stroke="'+O+'" stroke-width="2"/>'+[...Array(12)].map((_,i)=>{const a=i*Math.PI/6,x=50+20*Math.sin(a),y=50-20*Math.cos(a);return '<path transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale(.42)" d="M0-10L3-3L10-3L4 2L6 9L0 5L-6 9L-4 2L-10-3L-3-3Z" fill="#fc0"/>'}).join(''));
+T('mexico','<rect x="6" y="20" width="30" height="60" fill="#006847"/><rect x="35" y="20" width="30" height="60" fill="#fff"/><rect x="64" y="20" width="30" height="60" fill="#ce1126"/>'+rc(6,20,88,60,'none',2,2)+ln('M44 54Q50 62 56 54',GR,3)+sh('M50 42Q42 42 43 50Q48 56 52 53Q58 52 57 45Q54 40 50 42Z','#8b5a2b',1.5));
+T('straight',ln('M10 50H90',BL,10)+noc(84,18,9).slice(0,0)+ln('M10 80Q25 66 40 80T70 80T90 78',GY,4));
+T('curly',ln('M6 56C20 20 40 20 34 50S12 66 24 40S58 18 54 50S32 66 44 40S78 18 74 50S54 66 66 40S90 30 94 46',PU,6));
+T('puppet',ln('M14 12h72M50 4v16',BR,6)+ln('M24 14L28 54M50 16V32M76 14L72 54',O,1.5)+ln('M42 88V68M58 88V68',"#c98a4b",6)+rc(38,48,24,24,RD,3)+ln('M38 52L28 54M62 52L72 54',"#c98a4b",5)+ci(50,38,11,'#ecc08c')+ci(46,36,1.6,O,0)+ci(54,36,1.6,O,0)+ln('M45 43h10v4h-10Z',O,1.5)+ci(42,68,2,O,0)+ci(58,68,2,O,0)+ln('M36 90h8M56 90h8',O,5));
+const bandit=pe(36,18,1.4,'#444','m')+ln('M26 26.5h20','#111',7)+ci(32,26,1.5,WH,0)+ci(40,26,1.5,WH,0);
+T('thief',bandit+sh('M56 54Q50 90 76 90Q98 88 88 56Q80 48 72 46Q60 48 56 54Z','#c9a26b')+ln('M62 48h18',O,3)+tx(73,77,'$',24,O));
+T('steal',bandit+rc(66,58,28,20,'#8b5a2b',4)+rc(84,64,10,8,YL,2,1.5)+ar(82,46,56,46,RD,5)+ln('M52 56l12 8',SK,5));
+T('lasting',ci(30,34,24,WH,3)+ln('M30 34V18M30 34L42 40',O,3)+ar(8,78,94,78,GR,8)+ln('M8 68v20',O,3)+[28,48,68].map(x=>ln('M'+x+' 72v12',O,2)).join(''));
+T('muddy',[[14],[52]].map(([x])=>sh('M'+x+' 12h20v44l14 12v12h-34Z',BL)).join('')+sh('M10 70Q30 60 48 72Q66 60 90 72L98 84Q90 96 50 94Q8 98 2 84Z','#7a4a22')+[[22,40],[28,54],[60,34],[66,52],[90,58],[6,56]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#7a4a22"/>').join(''));
+T('slippery','<ellipse cx="50" cy="86" rx="46" ry="9" fill="#8ed8ff" stroke="'+O+'" stroke-width="2"/><g transform="rotate(-48 50 50)">'+pe(46,24,1.15,RD,'b','u')+'</g>'+ln('M16 78q10-5 20 0M80 62q8 6 4 14',BL,3)+sh('M82 6L96 32H68Z',YL)+tx(82,28,'!',18,O));
+T('lane',rc(4,4,92,92,'#666',2)+'<rect x="37" y="5" width="26" height="90" fill="#8fd694"/>'+ln('M36 6v88M64 6v88',WH,4,'10 8')+ar(50,86,50,22,'#fff',7));
+T('ground','<rect x="4" y="54" width="92" height="38" fill="#a9774a"/>'+ln('M4 54h92',GR,8)+ci(24,72,3,'#7a4a22',0)+ci(50,80,4,'#7a4a22',0)+ci(76,70,3,'#7a4a22',0)+ar(50,8,50,46,RD,6));
+T('stove',rc(12,40,76,52,'#dfe4e8',4)+rc(24,58,52,28,'#333',3)+ci(26,49,3.5,RD,2)+ci(40,49,3.5,RD,2)+ci(74,49,3.5,RD,2)+rc(30,14,38,20,BL,3)+ln('M68 20h18',O,5)+ln('M36 38l2-3M46 38l2-3M56 38l2-3','#ff7a1f',4)+ln('M28 12h42',O,4));
+T('iron',sh('M10 66Q14 34 54 34H80L88 66Z','#4cc3ff')+rc(8,66,82,8,GY,2)+ln('M34 34Q36 14 56 14H78V34',O,8)+ln('M34 34Q36 14 56 14H78V34',BL,4)+ln('M6 82h88',PK,8)+ln('M20 90h60',PK,4)+ln('M94 40q-5-6 0-12M94 60q-5-6 0-12',GY,3));
+T('landsea','<rect x="4" y="8" width="92" height="84" fill="#4cc3ff" stroke="'+O+'" stroke-width="2"/>'+sh('M4 30Q30 20 44 40Q66 42 62 64Q70 80 60 92H4Z','#8fcf7a')+ln('M72 30q5-4 10 0t10 0M74 52q5-4 10 0M74 74q5-4 10 0',WH,2.5)+rc(20,56,5,12,BR,0,1.5)+ci(22,50,9,GR,2)+rc(40,68,4,10,BR,0,1.5)+ci(42,62,7,GR,2)+ar(26,2,30,34,RD,4));
+T('cream',sh('M10 56H90Q84 92 50 92Q16 92 10 56Z','#8ecae6')+sh('M16 56Q12 42 28 42Q26 28 42 28Q42 14 54 6Q54 18 62 24Q74 30 70 42Q88 42 84 56Z','#fffdf5')+ln('M30 44Q48 52 68 42M42 30Q52 36 62 28',"#d8cfb8",2.5));
+T('nuggets',[[30,34],[66,30],[48,58],[78,62],[20,68]].map(([x,y],i)=>'<g transform="rotate('+i*33+' '+x+' '+y+')">'+sh('M'+(x-15)+' '+y+'Q'+(x-14)+' '+(y-14)+' '+x+' '+(y-11)+'Q'+(x+16)+' '+(y-12)+' '+(x+15)+' '+(y+2)+'Q'+(x+12)+' '+(y+13)+' '+(x-2)+' '+(y+10)+'Q'+(x-15)+' '+(y+12)+' '+(x-15)+' '+y+'Z','#e0a040')+ci(x-5,y-2,1.5,'#b5713d',0)+ci(x+5,y+3,1.5,'#b5713d',0)+'</g>').join('')+rc(36,78,26,16,RD,4)+el(49,79,11,3.5,'#b01c28'));
+T('marbles',[[30,34,20,'#4cc3ff',YL],[70,42,17,'#ff8fa3',WH],[44,74,18,'#7bc96f',BL]].map(([x,y,r,c,d])=>ci(x,y,r,c)+ln('M'+(x-r*.6)+' '+(y+r*.3)+'Q'+x+' '+(y-r*.9)+' '+(x+r*.6)+' '+(y+r*.2),d,5)+ci(x-r*.4,y-r*.5,2.5,WH,0)).join(''));
+T('seagull','<rect x="4" y="76" width="92" height="16" fill="#4cc3ff"/>'+sh('M46 50Q30 14 4 22Q22 34 32 54Z','#b9c4cf')+sh('M54 50Q66 14 96 16Q80 34 68 54Z','#b9c4cf')+sh('M22 56Q46 40 72 48Q82 42 86 50L94 53L85 57Q70 72 44 66L18 68Z',WH)+sh('M86 50L96 54L85 57Z','#ff9f1c',1.5)+ci(80,50,1.8,O,0)+ln('M4 22l8 1M96 16l-8 2',O,5));
+T('rhombus',sh('M50 6L82 50L50 94L18 50Z',PU,3));
+T('chin',ci(50,46,34,SK)+sh('M16 42Q16 8 50 8Q84 8 84 42Q68 24 50 24Q32 24 16 42Z','#3b2414')+ci(38,42,3,O,0)+ci(62,42,3,O,0)+ln('M42 58q8 6 16 0',O,2.5)+'<ellipse cx="50" cy="73" rx="12" ry="6" fill="#ff9f1c" opacity=".6"/>'+ar(88,96,62,78,RD,5));
+T('worksheet',rc(16,6,68,86,WH,4)+[[1,'2+3=__'],[2,'4+1=__'],[3,'6-2=__']].map(([n,t],i)=>tx(50,30+i*24,n+'. '+t,12)).join('')+'<g transform="rotate(35 84 76)">'+rc(80,50,9,34,YL,1)+sh('M80 84h9l-4.500 9Z','#f3d9b1',2)+'</g>');
+const gl=(x,s)=>A(x,8,s,sh('M0 0L7 76H43L50 0Z','#eef7ff')+sh('M3.500 38L7 76H43L46.5 38Z','#8ed8ff',2)+ln('M8 10L10 28',WH,3));
+T('glass',gl(25,1.05));T('glasses',gl(5,.84)+gl(53,.84));
+T('spot',sh('M10 22Q50 12 90 22Q84 52 90 84Q50 92 10 84Q16 52 10 22Z',WH)+sh('M38 50Q36 38 50 38Q66 36 66 52Q66 68 50 66Q38 66 38 50Z',RD,2)+ar(88,8,66,34,'#ff9f1c',6));
+D.chin=D['~chin'];
 for(const k in D)if(!D[k])delete D[k];
 window.DRAW=D;
 }
@@ -591,6 +735,18 @@ const MORE=[['Beginners','Unit',"4:big|bad|bag|bed|dad|six|us~5:egg|dog|leg|kick
    const x={w,L:l,mat:m,les:pre+' '+l,k:'b:'+m+':'+w},lw=w.toLowerCase(),p=P2[w]||(window.DRAW&&DRAW[w]&&{s:'d:'+w})||PL[lw];
    if(window.DRAW&&DRAW[w]&&!P2[w])SV['d:'+w]=DRAW[w];
    if(p)['n','s','f','d','e'].forEach(k=>{if(p[k])x[k]=p[k]});W.push(x)})})}
+// Pictures matched to the Chinese meaning in each book's vocab sheet. word=picture, or word@Book:lesson,lesson;Book:lesson=picture when one word has several meanings.
+// Picture codes are the same as PIC, plus *name for a drawing and - for a word card. Later entries win.
+const MEAN="spot=*spot|fly=*fly|like=👍❤️|like@LLL1:55;GE1:8=*thislike|can@LLL1:53;GE1:8;GE2:9=*able|can't=*unable|light@LLL1:61;LLL2:97=*lightfire|light@LLL2:72=*lamp|lamp=*lamp|well@LLL1:61=*hmm|well@LLL1:115;LLL2:31=😊💪|watch@LLL1:65;GE1:20=👀📺|right@LLL1:47=✅➡️|right@LLL1:77=*correct|correct=*correct|back@LLL1:71=*return|return=*return|turn@LLL1:69=*turns|cover@LLL1:101=*bookcover|work@LLL1:119=*running|little@LLL1:88=*littlewater|short@LLL1:17;GE1:5;GE2:4=*shortperson|tall=*tallperson|big=*big|small=*small|strong=*strong|heavy=*heavy|weight=🏋️⚖️|weigh=⚖️🍎|old=👴👵|young=👧👦|handsome=🤵✨|beautiful=🌹✨|suit@LLL2:5,89=👗👌|open=*open|close=*shut|shut=*shut|close@LLL2:78=👭❤️|mom=👩👶|mommy=👩👶|dad=👨👶|daddy=👨👶|Miss=👱‍♀️|Mr.=👨‍💼|son=*son|daughter=*daughter|parent=*parents|parents=*parents|husband=*husband|wife=*wife|nice@GE1:27;GE2:24=*kind|kind@LLL2:30=*kind|mean=😈|this=*this|that=*that|you=*you|your=*your|street=🏘️🛣️|home=🏠👪|country@LLL2:44=🌾🏡|playground=*track|holiday=📅🎉|grocery=🏪🥫|grocery store=🏪🥫|sit=*sit|sit down=*sitdown|stand=*standup|stand up=*standup|learn=📖💡|college=🎓🏫|lose=😞👎|sell=*sell|sale=*sale|discount=*discount|price=*price|sticker=*sticker|get well soon=🤒💐|park=🌳⛲|park@LLL2:35=🅿️🚗|twins=*twins|play=*play|play@LLL2:66=*stage|package=📮📦|container=*jar|carry=🚶🧳|quick=🐇💨|quickly=🏃⚡|electricity=⚡🔌|electric shock=⚡😵|ring@LLL1:42=🛎️💍|marry=👰🤵|married=💑💍|tell=🗣️👂|talk=🧑‍🤝‍🧑💬|conversation=🧑‍🤝‍🧑💬|message=📱💬|voice=👄🔊|sound=👂🎵|noise=🔊😖|wake up=⏰😃|today=*today|sweet=🍯😋|sour=🍋😖|bitter=☕😖|count=☝️✌️|number=%123|brush=🪥🦷|brushes=*hairbrushes|solid=🪨|glasses@GE2:14=*glasses|glass=*glass|glass@LLL2:29=🪟|shy=☺️👉👈|hide-and-seek=🙈🌳|high=🏔️⬆️|sky=*sky|cotton=*cotton|line=*line|touch=✋🐶|goal=⚽🥅|coat=*coat|uniform=🎒👔|pieces=⚙️🔩|flat=*flat|tube@LLL1:67=*innertube|fire station=🏢🚒|police station=🏢🚓|library=🏢📚|thick=*thick|bookshelf=*bookshelf|president=*president|ancient=🏺|clinic=🩺🏠|lake=*lake|stick=*stick|office=🏢🖥️|call@LLL2:67=🙋📣|shout=😮📢|cry@LLL2:63=😫🗯️|present=🎁🎀|present@LLL2:112=🙋✅|decorate=🎄🎀|hurt@LLL2:38,71,115=🩹😢|headache=*headache|ouch=😖|cheers=📣🎉|branch=*branch|taste=👅🍦|bottle=*bottle|feed=🥄👶|cork=*cork|help=*help|draw=✏️🖼️|draw@LLL2:83=*drawlot|paint=🎨🖌️|paint@LLL2:23=🪣🖌️|hair=*hair|photo=📷🖼️|photograph=📷🖼️|more=*more|combine=🧩➕🧩|idea=🤔💡|invent=🔧💡|inventor=🧑‍🔬💡|people=👩👨🧑|homework=🏠📝|note@GE2:8=🎵|exam=📝✏️|order@LLL2:103=*order|trip=🚌🗺️|travel=✈️🌍|travel@LLL2:59=🧍🚆|pack=👕🧳|rice=🌾🍚|congee=*congee|pork=🐷🥩|beef=🐮🥩|meal=🍛🥗|dish=*plate|plate=*plate|nothing=*nothing|restaurant=🏠🍽️|change@LLL2:22=🐛➡️🦋|change@LLL2:117=🔄💡|cube=*cube|snow=🌨️|story=📖🐉|huge=*huge|fail=*fail|early=🌅⏰|soldier=🪖🧍|weather=☀️🌧️❄️|climate=🌍🌦️|summer=☀️🏖️|winter=🧣❄️|cool@LLL1:103=🍃😌|freezing=🥶❄️|cold@LLL2:31,58=🤧|the flu=🤒🤧|the measles=*measles|the mumps=*mumps|cough=😷💨|sore throat=*sorethroat|fever=🤒🌡️|smoke=🚬|sweater=*sweater|carpet=*carpet|end=🏁|start=🚩🏃|start@LLL2:105=🔑🚗|race=🏃🏃🏁|pattern=*pattern|day=☀️🏠|morning=🌅🐓|noon=🕛☀️|midnight=🕛🌙|afternoon=🕒☀️|mop=*mop|shower@LLL2:11=🌦️🚿|reporter=📰🎤|concert=🎼🎻|exercise@LLL2:62=*worksheet|recess=🔔🤸|break time=🔔🤸|spend=⏰🏖️|language=*language|fix=🔧🚲|mechanic=👨‍🔧|grass=*grass|plant=🪴|seed=*seeds|grow up=👶🧒🧑|clean=🧼✨|clean@LLL2:23=🧹✨|polish=👞✨|go=🚶➡️|move=*move|move@LLL2:110=🚚🏠|favorite=❤️⭐|heart@LLL2:15=🫀|care=🤲❤️|cup=*cup|bedroom=🛏️🚪|bag=👜|bag@LLL1:19=👜🎒|purse=👜|wallet=*wallet|pet=🐶🐹|downstairs=*downstairs|swing@LLL2:2=*swingbat|pitch=*throw|pass@LLL2:107=*through|board=*blackboard|attic=*attic|tourist=🧳📸|boil=*boil|opposite@LLL2:11=*across|opposite@GE1:22=⬆️⬇️|run after=🏃🐕|chase=🏃🐕|pajamas=*pajamas|send=✉️📮|imagine=💭🦄|mix=🥚🥛🥣|stir=🥣🥄|nail=*nail|metal=⚙️🔩|leak=🚰💧|liquid=🥛💧|captain=👨‍✈️🚢|practice=🎹🔁|soft=*pillow|moth=*moth|poor@LLL2:34=*poor|poor@LLL2:116,119=🥺|gravy=🥩🥣|pour=*pour|bench=*bench|bark=🐕🗯️|argument=😠🗯️😠|special=*special|popular=😍🌟😍|famous=🌟📸|corner=*corner|lava=🌋🔥|broken=*broken|baby carriage=*pram|destroy=🏚️💥|trouble=😣|culture=🏮🎭|heat=🔥🌡️|missing=*missing|model@LLL2:52=-|model@LLL2:119=💃📸|leather=🐄👞|bathrobe=*bathrobe|match=*match|human=🧑🌍|baby-sit=👩👶🍼|treat=💵🍽️|flute=*flute|sailor=*sailor|bright=💡✨|cart=*horsecart|copy=📄✍️|donkey=*donkey|town=🏘️🏪|village=🌾🏘️|traffic=🚦🚗|street light=*streetlight|fence=*fence|outgoing=😄👋|scientist=🧑‍🔬|cartoon=📺🐭|million=*million|iodine=*iodine|fur=🧥🦊|Europe=*eu|Mexico=*mexico|Russia=&h#ffffff,#0039a6,#d52b1e|Russian=🪆|untidy=*mess|straight=*straight|curly=*curly|puppet=*puppet|discover=🔍💎|investigate=🕵️🔍|North America=🌎⬆️|South America=🌎⬇️|Africa=🌍🦁|sign@LLL2:105=✍️📄|police chief=👮⭐|robbery=🏦🚨|thief=*thief|steal=*steal|last@LLL2:94=*lasting|muddy=*muddy|slippery=*slippery|lane=*lane|mile=📏🛣️|trick=🥧😜|ground=*ground|salesperson=🧑‍💼🛍️|customer=🙋🛍️|stove=*stove|interview=🧑‍💼💬🧑|receive=🤲📦|iron=*iron|save@LLL2:104=💰🏦|clear@LLL2:104=☀️|fire@LLL2:105=😡👉🚪|salary=💵💼|picnic=🧺🌳|lawyer=⚖️💼|catch@LLL2:109=🦠🤒|pick=🌳🍎|land@LLL2:110=*landsea|shot=🎯🔫|cream=*cream|guest=*visit|furniture=🛋️🪑|switch=*turn on|produce=🏭📦|comfortable=🛋️😌|surprise=🎁😲|report card=📄💯|great=👍🌟|forgot=*forget|think=🤔💭|look at=👀➡️|orange@GE1:14=#f58220|barbecue=🍖🔥|diamond@GE2:20=*rhombus|marble=*marbles|sea gull=*seagull|chicken nuggets=*nuggets|iced=🧊🥤|nag=👩🗯️";
+MEAN.split('|').forEach(p=>{const i=p.indexOf('='),[w,at]=p.slice(0,i).split('@'),v=p.slice(i+1),
+  ok=at&&at.split(';').map(a=>{const [m,l]=a.split(':');return [m,l.split(',').map(Number)]});
+  W.forEach(x=>{if(x.w!==w||ok&&!ok.some(([m,l])=>x.mat===m&&l.includes(x.L)))return;
+    ['n','s','f','d','e'].forEach(k=>delete x[k]);
+    if(v[0]==='*'){const n=v.slice(1);x.s='m:'+n;SV[x.s]=(window.DRAW||{})['~'+n]||(window.DRAW||{})[n]}
+    else if(v[0]==='%')x.n=v.slice(1);
+    else if(v[0]==='#'){x.f=[v];x.d='h'}
+    else if(v[0]==='&'){x.f=v.slice(2).split(',');x.d=v[1]}
+    else if(v!=='-')x.e=v})});
 let CUST=[],ALL=W.slice(),db=null,mode='local';
 let S={mat:'GE1',les:Array.from({length:28},(_,i)=>'Lesson '+(i+1)),n:8,t:0,lab:1,mix:1,team:0,snd:1,retry:0,ch:1,from:0,mv:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('wm-set-v3')||'{}'))}catch(e){}
@@ -613,12 +769,14 @@ const mats=()=>{const r=x=>{const i=ORDER.indexOf(x);return i<0?99:i};return [..
 const lessOf=m=>[...new Set(ALL.filter(x=>x.mat===m).map(x=>x.les))].sort(nat);
 const pool=()=>ALL.filter(x=>x.mat===S.mat&&S.les.includes(x.les)&&(S.lab||hasPic(x)));
 const hasPic=x=>!!(x.n||x.s||x.f||x.e||x.img);
+// how many separate emoji are in a picture (a joined emoji such as a policeman counts as one)
+const emoN=s=>(s.match(/\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier}|\u200D\p{Extended_Pictographic})*/gu)||[]).length;
 function pic(x){
   if(x.n)return '<div class="pic"><span class="num">'+x.n+'</span></div>';
   if(x.s)return '<div class="pic">'+SV[x.s]+'</div>';
   if(x.f)return '<div class="pic"><div class="flag '+x.d+'">'+x.f.map(c=>'<i style="background:'+c+'"></i>').join('')+'</div></div>';
   if(x.img&&/^data:image\//.test(x.img))return '<div class="pic"><img src="'+esc(x.img)+'" alt=""></div>';
-  if(x.e)return '<div class="pic'+([...x.e].length>2?' two':'')+'"><span class="emo">'+esc(x.e)+'</span></div>';
+  if(x.e)return '<div class="pic'+['','',' two',' two three'][Math.min(emoN(x.e),3)]+'"><span class="emo">'+esc(x.e)+'</span></div>';
   return '<div class="pic"><span class="txt">'+esc(x.w)+'</span></div>';
 }
 const card=(x,show,cls)=>'<div class="card '+(cls||'')+'">'+pic(x)+(show&&hasPic(x)?'<div class="w">'+esc(x.w)+'</div>':'')+'</div>';
